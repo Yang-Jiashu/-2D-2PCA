@@ -27,9 +27,3 @@ def load_feret_data(data_dir):
                     test_labels.append(label)
 
     return (np.array(train_images), np.array(train_labels)), (np.array(test_images), np.array(test_labels))
-
-if __name__ == "__main__":
-    data_dir = r'C:\Users\33455\Desktop\附加题\feret\dataset'
-    (train_images, train_labels), (test_images, test_labels) = load_feret_data(data_dir)
-    print(f'Training data shape: {train_images.shape}')
-    print(f'Test data shape: {test_images.shape}')
