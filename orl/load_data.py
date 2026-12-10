@@ -25,9 +25,3 @@ def load_data(data_dir):
     )
 
     return (train_images, train_labels), (test_images, test_labels)
-
-if __name__ == "__main__":
-    data_dir = r'C:\Users\33455\Desktop\附加题\orl\archive'
-    (train_images, train_labels), (test_images, test_labels) = load_data(data_dir)
-    print(f'Training data shape: {train_images.shape}')
-    print(f'Test data shape: {test_images.shape}')

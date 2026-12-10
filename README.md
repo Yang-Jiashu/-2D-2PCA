@@ -1,29 +1,70 @@
 # 2D-2PCA
 
-这个项目实现了2D-2PCA算法。
+使用 NumPy 实现 2DPCA 与 (2D)²PCA，并通过最近邻分类器比较两种降维方法在 FERET、ORL 人脸数据集上的表现。
+
+## 功能
+
+- 图像加载、灰度化与统一缩放到 60 × 60
+- 训练集均值中心化
+- 2DPCA 与 (2D)²PCA 特征提取
+- 按累计特征值贡献率选择投影维度
+- 使用 1-NN 评估分类准确率
+
+## 安装
+
+建议使用 Python 3.10 或更新版本：
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+python -m pip install -r requirements.txt
+```
+
+## 运行实验
+
+### FERET
+
+将 FERET 数据放在 `feret/dataset/`，目录路径中分别使用 `fa` 和 `fb` 区分训练、测试图像：
+
+```bash
+cd feret
+python experiment.py ./dataset
+```
+
+也可以传入其他数据目录：
+
+```bash
+python experiment.py /path/to/feret/dataset --threshold 0.95
+```
+
+### ORL
+
+将 ORL 数据放在 `orl/archive/`，每个人物一个子目录，图像使用 `.pgm` 格式：
+
+```bash
+cd orl
+python experiment.py ./archive
+```
+
+`--threshold` 控制累计特征值贡献率，取值范围为 `(0, 1]`。
 
 ## 目录
 
-- [简介](#简介)
-- [安装](#安装)
-- [使用](#使用)
-- [贡献](#贡献)
-- [许可证](#许可证)
+```text
+├── feret/               # FERET 数据加载、算法实现与实验入口
+├── orl/                 # ORL 数据加载、算法实现与实验入口
+├── train_200_FERET/     # 早期训练脚本与 Notebook
+└── requirements.txt
+```
 
-## 简介
+## 测试
 
-此项目是对2D-2PCA算法的实现，用于降维和特征提取。具体实现包括数据加载、预处理、2DPCA 和 (2D)^2PCA 算法，以及实验代码。
+测试使用合成图像，不需要下载人脸数据集：
 
-### `load_data.py`
+```bash
+python -m unittest discover -s tests -v
+```
 
-该模块负责从 FERET 数据集加载数据。它遍历数据目录中的图像文件，将它们转换为灰度图像并调整大小，然后将图像数据和标签分别存储为训练集和测试集。
+## 说明
 
-#### 示例代码：
-```python
-from load_data import load_feret_data
-
-data_dir = r'C:\Users\33455\Desktop\附加题\feret\dataset'
-(train_images, train_labels), (test_images, test_labels) = load_feret_data(data_dir)
-
-print(f'Training data shape: {train_images.shape}')
-print(f'Test data shape: {test_images.shape}')
+本仓库是算法学习与研究实验代码，不提供预训练模型。数据集请遵循其原始许可与使用条款。
