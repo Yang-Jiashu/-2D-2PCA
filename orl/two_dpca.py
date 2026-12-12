@@ -32,21 +32,3 @@ class TwoDPCA:
             projected_image = np.dot(image, self.projection_matrix)
             projected_images.append(projected_image.flatten())
         return np.array(projected_images)
-
-if __name__ == "__main__":
-    from load_data import load_data
-    from preprocess_data import preprocess_data
-
-    data_dir = r'C:\Users\33455\Desktop\附加题\orl\archive'
-    (train_images, train_labels), (test_images, test_labels) = load_data(data_dir)
-
-    train_images_centered, mean_image = preprocess_data(train_images)
-    test_images_centered = test_images - mean_image
-
-    two_dpca = TwoDPCA(threshold=0.95)
-    two_dpca.fit(train_images_centered)
-    train_projected = two_dpca.transform(train_images_centered)
-    test_projected = two_dpca.transform(test_images_centered)
-
-    print(f'Projected training data shape: {train_projected.shape}')
-    print(f'Projected test data shape: {test_projected.shape}')

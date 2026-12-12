@@ -51,24 +51,3 @@ class TwoD2PCA:
             projected_image = np.dot(np.dot(self.col_proj_matrix.T, image), self.row_proj_matrix)
             projected_images.append(projected_image.flatten())
         return np.array(projected_images)
-
-if __name__ == "__main__":
-    from load_data import load_feret_data
-    from preprocess_data import preprocess_data
-
-    data_dir = r'C:\Users\33455\Desktop\附加题\feret\dataset'
-    (train_images, train_labels), (test_images, test_labels) = load_feret_data(data_dir)
-
-    train_images_centered, mean_image = preprocess_data(train_images)
-    test_images_centered = test_images - mean_image
-
-    train_images_centered = train_images_centered.reshape(-1, 60, 60)
-    test_images_centered = test_images_centered.reshape(-1, 60, 60)
-
-    two_d2pca = TwoD2PCA(threshold=0.95)
-    two_d2pca.fit(train_images_centered)
-    train_projected = two_d2pca.transform(train_images_centered).reshape(train_images_centered.shape[0], -1)
-    test_projected = two_d2pca.transform(test_images_centered).reshape(test_images_centered.shape[0], -1)
-
-    print(f'Projected training data shape: {train_projected.shape}')
-    print(f'Projected test data shape: {test_projected.shape}')
