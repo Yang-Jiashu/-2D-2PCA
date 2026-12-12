@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 
 ### FERET
 
-将 FERET 数据放在 `feret/dataset/`，目录路径中分别使用 `fa` 和 `fb` 区分训练、测试图像：
+将 FERET 数据放在 `feret/dataset/`，在该目录下用 `fa/` 和 `fb/` 分别存放训练和测试图像。支持 .tif 和 .tiff，可包含子目录。文件名中第一个下划线之前的部分用作人物标签。
 
 ```bash
 cd feret
@@ -39,7 +39,7 @@ python experiment.py /path/to/feret/dataset --threshold 0.95
 
 ### ORL
 
-将 ORL 数据放在 `orl/archive/`，每个人物一个子目录，图像使用 `.pgm` 格式：
+将 ORL 数据放在 `orl/archive/`，每人一个子目录，至少含两张 .pgm 图像。程序按目录名和文件名排序，再按人物分层等分训练集和测试集，随机种子为 42。旧版依赖文件系统返回的顺序，实验结果可能变化。
 
 ```bash
 cd orl
